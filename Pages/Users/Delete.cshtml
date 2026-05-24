@@ -1,0 +1,46 @@
+﻿@page "{id:int}"
+@model UserHobbies.Pages.Users.DeleteModel
+@{
+    ViewData["Title"] = "Confirmation Delete User";
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body p-4">
+        <h2 class="card-title border-bottom pb-3 mb-4 text-danger">@ViewData["Title"]</h2>
+        <p>Are you sure you want to delete this user?</p>
+
+     
+        <form method="post">
+            <input type="hidden" asp-for="UserToDelete.Id" />
+
+            <fieldset disabled>
+          
+                <div class="mb-3">
+                    <label asp-for="UserToDelete.FullName" class="form-label">Full Name</label>
+                    <input asp-for="UserToDelete.FullName" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label asp-for="UserToDelete.Email" class="form-label">Email</label>
+                    <input asp-for="UserToDelete.Email" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Hobi</label>
+                    @if (Model.UserToDelete.Hobbies != null && Model.UserToDelete.Hobbies.Any())
+                    {
+                        var hobbyNames = string.Join(", ", Model.UserToDelete.Hobbies.Select(h => h.Name));
+                        <input type="text" class="form-control" value="@hobbyNames">
+                    }
+                    else
+                    {
+                        <input type="text" class="form-control" value="There is no hobby">
+                    }
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-danger mt-3 px-4">
+                <i class="bi bi-trash"></i> Yes, delete this user
+            </button>
+            <a asp-page="./Index" class="btn btn-secondary mt-3">Batal</a>
+        </form>
+    </div>
+</div>

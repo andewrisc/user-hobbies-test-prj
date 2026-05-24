@@ -1,0 +1,11 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <a asp-page="/Users/Index" class="btn btn-primary">User List</a>
+    <a asp-page="/Users/Upsert" class="btn btn-secondary">User Form</a>
+</div>
